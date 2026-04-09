@@ -1,0 +1,191 @@
+/* App layout */
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  min-height: 100vh;
+  background: #c0c0c0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.app h1 {
+  margin: 0 0 16px;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Difficulty buttons */
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.difficulty-btn {
+  padding: 6px 14px;
+  border: 2px solid #999;
+  border-radius: 4px;
+  background: #d4d0c8;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+  box-shadow: 2px 2px 0 #fff inset, -2px -2px 0 #808080 inset;
+  transition: box-shadow 0.1s;
+}
+
+.difficulty-btn:hover {
+  background: #dedad2;
+}
+
+.difficulty-btn.active {
+  background: #b0b0b0;
+  box-shadow: -2px -2px 0 #fff inset, 2px 2px 0 #808080 inset;
+}
+
+/* HUD */
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 500px;
+  background: #c0c0c0;
+  border: 3px solid;
+  border-color: #808080 #fff #fff #808080;
+  padding: 8px 16px;
+  margin-bottom: 4px;
+  box-sizing: border-box;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.hud-label {
+  font-size: 0.7rem;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hud-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #c00;
+  font-family: 'Courier New', monospace;
+  min-width: 50px;
+  text-align: center;
+}
+
+.reset-btn {
+  font-size: 1.8rem;
+  background: #c0c0c0;
+  border: 3px solid;
+  border-color: #fff #808080 #808080 #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 2px 8px;
+  line-height: 1;
+  transition: border-color 0.1s, transform 0.05s;
+}
+
+.reset-btn:hover {
+  background: #d0d0d0;
+}
+
+.reset-btn:active {
+  border-color: #808080 #fff #fff #808080;
+  transform: scale(0.97);
+}
+
+/* Banner */
+.banner {
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 6px 20px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.banner.win {
+  background: #4caf50;
+  color: #fff;
+}
+
+.banner.lose {
+  background: #e53935;
+  color: #fff;
+}
+
+/* Board */
+.board {
+  display: grid;
+  gap: 0;
+  border: 3px solid;
+  border-color: #808080 #fff #fff #808080;
+  background: #c0c0c0;
+}
+
+/* Cell */
+.cell {
+  width: 30px;
+  height: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  user-select: none;
+}
+
+.cell.hidden {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  cursor: pointer;
+}
+
+.cell.hidden:hover {
+  background: #d0d0d0;
+}
+
+.cell.hidden.mine-hint {
+  background: #c0c0c0;
+  opacity: 0.6;
+}
+
+.cell.revealed {
+  background: #c0c0c0;
+  border: 1px solid #999;
+  cursor: default;
+}
+
+.cell.revealed.mine {
+  background: #e53935;
+}
+
+.cell.flagged {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  cursor: pointer;
+}
+
+.hint {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: #555;
+}
