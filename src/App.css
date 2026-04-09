@@ -127,6 +127,12 @@
 }
 
 /* Board */
+.board-scroll {
+  overflow-x: auto;
+  max-width: 100vw;
+  -webkit-overflow-scrolling: touch;
+}
+
 .board {
   display: grid;
   gap: 0;
@@ -137,8 +143,8 @@
 
 /* Cell */
 .cell {
-  width: 30px;
-  height: 30px;
+  width: 36px;
+  height: 36px;
   border: none;
   cursor: pointer;
   font-size: 0.9rem;

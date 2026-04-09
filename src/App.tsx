@@ -88,8 +88,7 @@ function App() {
     });
   }, [status, minesPlaced, config, difficulty, time]);
 
-  const handleRightClick = useCallback((e: React.MouseEvent, row: number, col: number) => {
-    e.preventDefault();
+  const handleFlag = useCallback((row: number, col: number) => {
     if (status === 'won' || status === 'lost' || status === 'idle') return;
     setBoard(prev => {
       if (prev[row][col].state === 'revealed') return prev;
@@ -151,10 +150,10 @@ function App() {
         board={board}
         gameOver={isGameOver}
         onClick={handleClick}
-        onRightClick={handleRightClick}
+        onFlag={handleFlag}
       />
 
-      <p className="hint">Right-click to place a flag</p>
+      <p className="hint">Right-click or long-press to flag</p>
     </div>
   );
 }

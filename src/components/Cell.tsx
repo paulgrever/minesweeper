@@ -1,10 +1,11 @@
+import { useRef } from 'react';
 import type { Cell as CellType } from '../types';
 
 interface CellProps {
   cell: CellType;
   gameOver: boolean;
   onClick: (row: number, col: number) => void;
-  onRightClick: (e: React.MouseEvent, row: number, col: number) => void;
+  onFlag: (row: number, col: number) => void;
 }
 
 const NUMBER_COLORS: Record<number, string> = {
@@ -18,8 +19,34 @@ const NUMBER_COLORS: Record<number, string> = {
   8: '#7b7b7b',
 };
 
-export function Cell({ cell, gameOver, onClick, onRightClick }: CellProps) {
+const LONG_PRESS_MS = 500;
+
+export function Cell({ cell, gameOver, onClick, onFlag }: CellProps) {
   const { state, isMine, adjacentMines } = cell;
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const didLongPressRef = useRef(false);
+
+  const startLongPress = () => {
+    didLongPressRef.current = false;
+    timerRef.current = setTimeout(() => {
+      didLongPressRef.current = true;
+      onFlag(cell.row, cell.col);
+    }, LONG_PRESS_MS);
+  };
+
+  const cancelLongPress = () => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+  };
+
+  const handleClick = () => {
+    if (didLongPressRef.current) return;
+    onClick(cell.row, cell.col);
+  };
+
+  const handleContextMenu = (e: React.MouseEvent) => {
+    e.preventDefault();
+    onFlag(cell.row, cell.col);
+  };
 
   let content: React.ReactNode = null;
   let className = 'cell';
@@ -41,7 +68,6 @@ export function Cell({ cell, gameOver, onClick, onRightClick }: CellProps) {
     content = '🚩';
   } else {
     className += ' hidden';
-    // Show mine hint when game is lost
     if (gameOver && isMine) {
       className += ' mine-hint';
     }
@@ -50,8 +76,11 @@ export function Cell({ cell, gameOver, onClick, onRightClick }: CellProps) {
   return (
     <button
       className={className}
-      onClick={() => onClick(cell.row, cell.col)}
-      onContextMenu={(e) => onRightClick(e, cell.row, cell.col)}
+      onClick={handleClick}
+      onContextMenu={handleContextMenu}
+      onTouchStart={startLongPress}
+      onTouchEnd={cancelLongPress}
+      onTouchMove={cancelLongPress}
       disabled={state === 'revealed'}
     >
       {content}
